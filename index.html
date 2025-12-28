@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bad, Friend</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            /* Neutral, calming friendship-oriented colors */
+            background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="glass-card max-w-md w-full rounded-3xl p-10 text-center animate-in fade-in zoom-in duration-700">
+        
+        <div class="mb-6 flex justify-center">
+            <div class="bg-teal-400/20 p-4 rounded-2xl border border-teal-400/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-teal-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="text-3xl font-bold text-white mb-4">Hey, my bad.</h1>
+        
+        <p class="text-slate-200 text-lg leading-relaxed mb-8 font-light">
+            I've been thinking about what happened, and I definitely didn't handle things the right way. Our friendship is way more important to me than being right or acting out. Hope you can overlook my mistake so we can get back to normal.
+        </p>
+
+        <button onclick="acceptApology()" id="actionBtn" class="w-full bg-teal-500 hover:bg-teal-400 text-white font-bold py-4 px-6 rounded-2xl transition-all duration-300 transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-teal-900/20">
+            Accept Peace Treaty?
+        </button>
+
+        <p id="finalMsg" class="mt-6 text-teal-200 font-medium opacity-0 transition-opacity duration-500">
+            Appreciate you, Let's catch up soon. 👊
+        </p>
+    </div>
+
+    <script>
+        function acceptApology() {
+            const btn = document.getElementById('actionBtn');
+            const msg = document.getElementById('finalMsg');
+            
+            btn.innerHTML = "Friends again. ✔️";
+            btn.classList.replace('bg-teal-500', 'bg-white/20');
+            btn.classList.add('cursor-default');
+            btn.onclick = null;
+            
+            msg.classList.remove('opacity-0');
+        }
+    </script>
+</body>
+</html>
